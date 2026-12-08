@@ -1,0 +1,232 @@
+<title>Happy Birthday Chechii</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@600;800&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Layout: one centered stage. Page 1 = balloons + cake + button. Page 2 = parchment letter with butterflies. */
+:root {
+  --sky-top: #dcecf6;
+  --sky-bottom: #f8f2e9;
+  --ink: #1f1b5a;
+  --teal: #4fc0bd;
+  --teal-light: #8adcd6;
+  --orange: #f2a540;
+  --berry: #2c2f8f;
+  --paper: #fbf6ea;
+  --paper-edge: #c9a36a;
+  --pink: #e98fb0;
+  --font-script: "Great Vibes", "Snell Roundhand", cursive;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --font-type: "Courier Prime", "Courier New", monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom)) fixed;
+  background-color: var(--sky-top);
+  color: var(--ink);
+  font-family: var(--font-body);
+  padding-block: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+.page { position: relative; max-width: 460px; margin: 0 auto; min-height: 90vh; display: flex; flex-direction: column; align-items: center; }
+
+/* ---------- Page 1 ---------- */
+.balloons { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.b { position: absolute; width: 54px; height: 68px; border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+  animation: bob 5s ease-in-out infinite; box-shadow: inset -8px -8px 14px rgba(0,0,0,.08), inset 8px 8px 12px rgba(255,255,255,.35); }
+.b::before { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 8px; margin-left: -5px; background: inherit; clip-path: polygon(50% 0, 0 100%, 100% 100%); }
+.b::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 110px; background: rgba(31,27,90,.35); transform-origin: top; }
+.b1 { left: 3%; top: 14%; background: var(--teal); }
+.b2 { left: 12%; top: 6%; background: #f6d65a; animation-delay: -1.2s; transform: scale(.85); }
+.b3 { left: 6%; top: 30%; background: #fff; border: 1.5px solid #9fc0e4; animation-delay: -2.4s; }
+.b4 { right: 4%; top: 10%; background: var(--orange); animation-delay: -.8s; }
+.b5 { right: 13%; top: 24%; background: var(--teal-light); animation-delay: -3s; transform: scale(.9); }
+.b6 { right: 3%; top: 38%; background: #fff; border: 1.5px solid #9fc0e4; animation-delay: -1.8s; }
+.b7 { right: 20%; top: 3%; background: var(--pink); animation-delay: -2.8s; transform: scale(.75); }
+@keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+.blowing ~ .balloons .b, body.blown .b { animation: bob 5s ease-in-out infinite; }
+
+.title { position: relative; z-index: 1; text-align: center; margin: 8px 0 0; line-height: .95; }
+.title .small { display: block; font-family: var(--font-script); font-size: clamp(2.6rem, 11vw, 3.6rem); }
+.title .name { display: block; font-family: var(--font-script); font-size: clamp(4.2rem, 19vw, 6rem); color: var(--berry); }
+.cake-wrap { position: relative; z-index: 1; width: min(88vw, 380px); margin-top: 6px; }
+.cake-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker .5s ease-in-out infinite alternate; }
+.flame.f2 { animation-delay: -.2s; } .flame.f3 { animation-delay: -.35s; }
+@keyframes flicker { from { transform: scale(1, 1) rotate(-3deg); } to { transform: scale(.9, 1.12) rotate(3deg); } }
+.glow { animation: pulse 1.2s ease-in-out infinite alternate; }
+@keyframes pulse { from { opacity: .55; } to { opacity: .9; } }
+.blowing .flame { animation: blow 1.4s ease-in forwards; }
+.blowing .flame.f2 { animation-delay: .15s; } .blowing .flame.f3 { animation-delay: .3s; }
+@keyframes blow { 0% { transform: translateX(0) skewX(0) scale(1); opacity: 1; } 60% { transform: translateX(18px) skewX(-45deg) scale(.7, .5); opacity: .9; } 100% { transform: translateX(46px) skewX(-70deg) scale(.1, .1); opacity: 0; } }
+.smoke { opacity: 0; }
+.blowing .smoke { animation: smoke 1.8s ease-out forwards; }
+.blowing .smoke.s2 { animation-delay: .15s; } .blowing .smoke.s3 { animation-delay: .3s; }
+@keyframes smoke { 0% { opacity: 0; transform: translate(0,0) scale(.6); } 25% { opacity: .55; } 100% { opacity: 0; transform: translate(28px,-46px) scale(1.6); } }
+.cake-wrap { transform-origin: 50% 100%; }
+
+button.open { position: relative; z-index: 1; margin-top: 18px; font: 800 1.15rem var(--font-body); letter-spacing: .04em;
+  color: #fff; background: var(--ink); border: 0; border-radius: 999px; padding: 14px 40px; cursor: pointer;
+  box-shadow: 0 8px 0 #12103a, 0 14px 24px rgba(31,27,90,.25); transition: transform .15s, box-shadow .15s; }
+button.open:hover { transform: translateY(2px); box-shadow: 0 6px 0 #12103a, 0 10px 18px rgba(31,27,90,.25); }
+button.open:active { transform: translateY(6px); box-shadow: 0 2px 0 #12103a; }
+button.open:disabled { opacity: .85; cursor: default; }
+button.open:focus-visible, button.again:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.hint { position: relative; z-index: 1; margin: 18px 0 0; font-size: .9rem; opacity: .7; }
+
+/* ---------- Page 2 ---------- */
+#p2 { padding-block: 8px 24px; }
+.letter { position: relative; width: 100%; background: radial-gradient(ellipse at 50% 40%, #fffdf6 55%, #f3e6c8 100%);
+  padding: 34px clamp(20px, 6vw, 34px) 40px; border-radius: 6px 14px 8px 12px / 10px 6px 14px 8px;
+  box-shadow: inset 0 0 28px rgba(201,163,106,.55), 0 18px 40px rgba(31,27,90,.18); }
+.letter h2 { margin: 0 0 18px; text-align: center; font: 400 clamp(2.8rem, 13vw, 3.8rem)/.95 var(--font-script); color: var(--berry); }
+.letter p { margin: 0; font-family: var(--font-type); font-size: clamp(1rem, 4.4vw, 1.12rem); line-height: 1.75; color: #3a2f22; text-wrap: pretty; }
+.letter p span { opacity: 0; animation: rise .7s ease-out forwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.bf { position: absolute; width: 54px; height: 46px; animation: drift 6s ease-in-out infinite; }
+.bf svg { width: 100%; height: 100%; animation: flap .5s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+.bf.x1 { top: -18px; left: -12px; } .bf.x2 { top: 36px; right: -14px; width: 44px; animation-delay: -2s; } .bf.x3 { bottom: -18px; right: 20px; width: 60px; animation-delay: -4s; }
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.45); } }
+@keyframes drift { 0%,100% { translate: 0 0; rotate: -6deg; } 50% { translate: 6px -10px; rotate: 8deg; } }
+button.again { margin-top: 22px; font: 700 .95rem var(--font-body); color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 999px; padding: 10px 24px; cursor: pointer; }
+button.again:hover { background: var(--ink); color: #fff; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.confetti i { position: absolute; top: -20px; width: 9px; height: 14px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(var(--rot)); } }
+@media (prefers-reduced-motion: reduce) { .b, .bf, .bf svg, .glow { animation: none; } .confetti { display: none; } }
+</style>
+
+<div class="balloons" aria-hidden="true">
+  <div class="b b1"></div><div class="b b2"></div><div class="b b3"></div><div class="b b4"></div>
+  <div class="b b5"></div><div class="b b6"></div><div class="b b7"></div>
+</div>
+
+<main>
+<section class="page" id="p1">
+  <h1 class="title"><span class="small">Happy Birthday</span><span class="name">Chechii!</span></h1>
+
+  <div class="cake-wrap" id="cake">
+    <svg viewBox="0 0 300 290" role="img" aria-label="A teal birthday cake with three lit candles">
+      <defs>
+        <pattern id="stripe" width="12" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+          <rect width="12" height="10" fill="#fff"/><rect width="12" height="5" fill="#d8315b"/>
+        </pattern>
+        <radialGradient id="fg" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fff7b0"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#ff7a1a"/></radialGradient>
+        <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd35c" stop-opacity=".7"/><stop offset="1" stop-color="#ffd35c" stop-opacity="0"/></radialGradient>
+      </defs>
+      <!-- plate -->
+      <ellipse cx="150" cy="268" rx="140" ry="16" fill="#cfd9ea"/>
+      <ellipse cx="150" cy="264" rx="140" ry="16" fill="#eef2fa"/>
+      <!-- sparkler sticks -->
+      <g stroke="#6b4a2b" stroke-width="2.5"><line x1="72" y1="140" x2="84" y2="98"/><line x1="228" y1="140" x2="216" y2="98"/></g>
+      <g fill="#f5b82e"><polygon points="84,80 88,92 100,92 90,99 94,111 84,104 74,111 78,99 68,92 80,92" transform="translate(-4 4) scale(1)"/><polygon points="216,80 220,92 232,92 222,99 226,111 216,104 206,111 210,99 200,92 212,92" transform="translate(-4 4)"/></g>
+      <!-- bottom tier -->
+      <rect x="38" y="178" width="224" height="84" rx="16" fill="#f4b04a"/>
+      <rect x="38" y="200" width="224" height="11" fill="#bfeaea"/>
+      <rect x="38" y="232" width="224" height="11" fill="#bfeaea"/>
+      <g fill="#fff" opacity=".9"><circle cx="64" cy="222" r="3"/><circle cx="98" cy="222" r="3"/><circle cx="132" cy="222" r="3"/><circle cx="166" cy="222" r="3"/><circle cx="200" cy="222" r="3"/><circle cx="234" cy="222" r="3"/></g>
+      <!-- top tier -->
+      <rect x="56" y="140" width="188" height="52" rx="14" fill="#4fc0bd"/>
+      <path d="M56 176 Q56 192 70 192 L70 204 Q70 214 78 214 Q86 214 86 204 L86 192 L120 192 L120 208 Q120 220 129 220 Q138 220 138 208 L138 192 L186 192 L186 202 Q186 212 194 212 Q202 212 202 202 L202 192 L230 192 L230 198 Q230 206 237 206 Q244 206 244 196 L244 176 Z" fill="#8adcd6"/>
+      <ellipse cx="150" cy="140" rx="94" ry="20" fill="#8adcd6"/>
+      <ellipse cx="150" cy="140" rx="94" ry="20" fill="none" stroke="#6bcbc6" stroke-width="2"/>
+      <g fill="#2c2f8f"><circle cx="86" cy="140" r="6"/><circle cx="116" cy="154" r="6"/><circle cx="184" cy="154" r="6"/><circle cx="214" cy="140" r="6"/><circle cx="150" cy="156" r="6"/><circle cx="100" cy="132" r="5"/><circle cx="200" cy="132" r="5"/></g>
+      <g fill="#fff" opacity=".45"><circle cx="85" cy="138" r="1.8"/><circle cx="115" cy="152" r="1.8"/><circle cx="183" cy="152" r="1.8"/><circle cx="213" cy="138" r="1.8"/></g>
+      <!-- candles -->
+      <g>
+        <rect x="112" y="96" width="12" height="42" rx="3" fill="url(#stripe)"/><rect x="144" y="90" width="12" height="48" rx="3" fill="url(#stripe)"/><rect x="176" y="96" width="12" height="42" rx="3" fill="url(#stripe)"/>
+        <g stroke="#3b2a20" stroke-width="1.6"><line x1="118" y1="96" x2="118" y2="90"/><line x1="150" y1="90" x2="150" y2="84"/><line x1="182" y1="96" x2="182" y2="90"/></g>
+      </g>
+      <!-- flames -->
+      <g transform="translate(118 90)"><circle class="glow" r="26" cy="-12" fill="url(#gl)"/><path class="flame f1" d="M0,-24 C9,-12 9,-2 0,2 C-9,-2 -9,-12 0,-24Z" fill="url(#fg)"/></g>
+      <g transform="translate(150 84)"><circle class="glow" r="28" cy="-12" fill="url(#gl)"/><path class="flame f2" d="M0,-26 C10,-13 10,-2 0,2 C-10,-2 -10,-13 0,-26Z" fill="url(#fg)"/></g>
+      <g transform="translate(182 90)"><circle class="glow" r="26" cy="-12" fill="url(#gl)"/><path class="flame f3" d="M0,-24 C9,-12 9,-2 0,2 C-9,-2 -9,-12 0,-24Z" fill="url(#fg)"/></g>
+      <!-- smoke -->
+      <g fill="#9aa3b8"><circle class="smoke s1" cx="118" cy="78" r="6"/><circle class="smoke s2" cx="150" cy="72" r="7"/><circle class="smoke s3" cx="182" cy="78" r="6"/></g>
+    </svg>
+  </div>
+
+  <button class="open" id="openBtn" type="button">Open me</button>
+  <p class="hint">Make a wish first.</p>
+</section>
+
+<section class="page" id="p2" hidden>
+  <article class="letter">
+    <div class="bf x1" aria-hidden="true"><svg viewBox="0 0 60 50"><use href="#bfly"/></svg></div>
+    <div class="bf x2" aria-hidden="true"><svg viewBox="0 0 60 50"><use href="#bfly"/></svg></div>
+    <div class="bf x3" aria-hidden="true"><svg viewBox="0 0 60 50"><use href="#bfly"/></svg></div>
+    <h2>Happy Birthday</h2>
+    <p id="msg">
+      <span>Happy birthday, Chechiii! 🥹💖</span>
+      <span>We started as strangers, barely talking twice a month, but somewhere along the way, you became someone so special to me.</span>
+      <span>I'll never forget how you held me together when I shared my little crush stories with you, even when you were fighting your own battles.</span>
+      <span>I always wished for an elder sister I could lean on without ever feeling like a burden, and somehow, God sent me you.</span>
+      <span>I can't put into words how much I love you, Chechii; I'm just grateful our paths crossed, and I hope I can be there for you the way you've always been there for me.</span>
+      <span>Once again, happiest birthday, my favourite Chechiii! I LOVE YOU SOOO MUCH! 🫂💖</span>
+    </p>
+  </article>
+  <button class="again" id="againBtn" type="button">Light the candles again</button>
+</section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bfly" viewBox="0 0 60 50">
+    <path d="M30 24 C22 4 6 2 4 14 C3 24 14 30 30 26Z" fill="#e98fb0"/>
+    <path d="M30 26 C16 28 8 40 16 46 C24 50 30 38 30 26Z" fill="#f3b6cc"/>
+    <path d="M30 24 C38 4 54 2 56 14 C57 24 46 30 30 26Z" fill="#e98fb0"/>
+    <path d="M30 26 C44 28 52 40 44 46 C36 50 30 38 30 26Z" fill="#f3b6cc"/>
+    <rect x="28.8" y="14" width="2.4" height="26" rx="1.2" fill="#6b3a4d"/>
+  </symbol>
+</svg>
+
+<script>
+(function () {
+  var p1 = document.getElementById('p1'), p2 = document.getElementById('p2');
+  var cake = document.getElementById('cake'), btn = document.getElementById('openBtn');
+  var again = document.getElementById('againBtn'), msg = document.getElementById('msg');
+  var timer;
+
+  function confetti() {
+    var box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
+    var colors = ['#4fc0bd', '#f2a540', '#e98fb0', '#f6d65a', '#2c2f8f', '#ffffff'];
+    for (var i = 0; i < 44; i++) {
+      var c = document.createElement('i');
+      c.style.left = Math.random() * 100 + '%';
+      c.style.background = colors[i % colors.length];
+      c.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      c.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      c.style.animationDuration = (2.6 + Math.random() * 2.4) + 's';
+      c.style.animationDelay = (Math.random() * 0.8) + 's';
+      box.appendChild(c);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 6500);
+  }
+
+  function reveal() {
+    Array.prototype.forEach.call(msg.children, function (s, i) { s.style.animationDelay = (0.3 + i * 0.9) + 's'; });
+  }
+
+  btn.addEventListener('click', function () {
+    btn.disabled = true; btn.textContent = 'Blowing…';
+    cake.classList.add('blowing');
+    timer = setTimeout(function () {
+      p1.hidden = true; p2.hidden = false;
+      reveal(); window.scrollTo(0, 0); confetti();
+    }, 2600);
+  });
+
+  again.addEventListener('click', function () {
+    clearTimeout(timer);
+    p2.hidden = true; p1.hidden = false;
+    cake.classList.remove('blowing');
+    btn.disabled = false; btn.textContent = 'Open me';
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
